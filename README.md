@@ -14,6 +14,7 @@ Koder is a full-stack online judge for function-signature programming problems. 
 - [Environment Configuration](#environment-configuration)
 - [Local Development](#local-development)
 - [Docker Compose Infrastructure](#docker-compose-infrastructure)
+- [Deployment](#deployment)
 - [Testing Strategy](#testing-strategy)
 - [Current Verification Status](#current-verification-status)
 - [Design Decisions](#design-decisions)
@@ -235,6 +236,10 @@ docker compose down
 
 `docker compose down -v` also deletes the named database and Redis volumes.
 
+## Deployment
+
+For production, the backend API, host-run workers (managed by PM2 via `deploy/ecosystem.config.js`), MongoDB, Redis, and Caddy (`deploy/Caddyfile.example`) run on a Linux VM, while the Next.js frontend deploys to Vercel. See [docs/deployment.md](docs/deployment.md) for the full step-by-step setup and post-deploy checklist.
+
 ## Testing Strategy
 
 The project uses Node scripts and built-in `assert`; it does not use an external test framework.
@@ -274,7 +279,7 @@ node workers/tests/docker/test_sandbox_collision_docker.js
 - The Docker daemon is part of the trusted computing base. Run workers only on a host where the daemon is not exposed to untrusted users, keep Docker's built-in seccomp/AppArmor (or equivalent) enabled, and do not add host mounts, Docker-socket mounts, host networking, or privileged mode to submission containers.
 - `seedProblems.js` and `promoteAdmin.js` require `backend/.env` in addition to the root `.env` workflow.
 - `test_sandbox_collision_docker.js` is manual rather than wired into an npm script.
-- No CI workflow is present in the repository.
+- `.github/workflows/ci.yml` runs the CI-safe backend/worker suite (`npm test`) and frontend checks (`typecheck`, `lint`, `test`, `build`); Docker-in-Docker sandbox tests (`test:docker`, `test:security`, `test:smoke`) are not run in CI.
 - Authentication routes do not implement rate limiting or account lockout.
 
 ## License
