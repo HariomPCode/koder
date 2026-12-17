@@ -479,7 +479,7 @@ async function runTests() {
 
     // 12. Frontend problem page source code only presents supported languages
     await testCase("12. Frontend problem page selector contains only supported languages", async () => {
-      const frontendPagePath = path.resolve(__dirname, "../../../frontend/app/problems/[slug]/page.tsx");
+      const frontendPagePath = path.resolve(__dirname, "../../../frontend/features/workspace/EditorToolbar.tsx");
       const frontendCode = fs.readFileSync(frontendPagePath, "utf-8");
 
       assert.ok(frontendCode.includes('<option value="javascript">JavaScript</option>'), "Frontend must include JavaScript option");
