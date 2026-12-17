@@ -17,8 +17,9 @@ const app = createApp();
 async function startServer() {
   await connectDB();
 
-  const httpServer = app.listen(5000, () => {
-    logger.info({ event: "server_listening", port: 5000 });
+  const port = Number(process.env.PORT) || 5000;
+  const httpServer = app.listen(port, () => {
+    logger.info({ event: "server_listening", port });
   });
   startLeaderboardProjectionSweep();
   startSubmissionReconciliation();
