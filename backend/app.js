@@ -10,12 +10,28 @@ const { createLogger } = require("@koder/shared");
 const { notFoundHandler, errorHandler } = require("./errorHandler");
 const requestLogger = createLogger("http");
 
+function parseAllowedOrigins(rawOrigin) {
+  if (!rawOrigin || !rawOrigin.trim()) {
+    return ["http://localhost:3000"];
+  }
+
+  const origins = rawOrigin
+    .split(",")
+    .map((entry) => entry.trim())
+    .filter(Boolean);
+
+  return origins.length > 0 ? origins : ["http://localhost:3000"];
+}
+
 function createApp() {
   const app = express();
+  app.set("trust proxy", 1);
+
+  const allowedOrigins = parseAllowedOrigins(process.env.FRONTEND_ORIGIN);
 
   app.use(
     cors({
-      origin: "http://localhost:3000",
+      origin: allowedOrigins,
       credentials: true,
     }),
   );
