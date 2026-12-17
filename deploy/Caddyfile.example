@@ -1,0 +1,9 @@
+api.example.com {
+	# Block public access to Prometheus metrics while keeping health checks reachable.
+	respond /metrics 404
+
+	reverse_proxy 127.0.0.1:5000 {
+		# Disable response buffering so SSE streams (/api/v1/events/stream) flush immediately.
+		flush_interval -1
+	}
+}
